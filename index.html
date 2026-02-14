@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 ¿Quisieras ser mi San Valentín? 💕</title>
+    <meta name="description" content="Una propuesta especial de San Valentín solo para ti.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        /* ========== RESET & BASE ========== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Special Elite', 'Courier New', monospace;
+            background-color: #fcede8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* ========== FLOATING HEARTS BACKGROUND ========== */
+        .hearts-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .hearts-bg .heart {
+            position: absolute;
+            font-size: 18px;
+            color: #f4a6b8;
+            opacity: 0.35;
+            animation: floatHeart linear infinite;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(110vh) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.35;
+            }
+
+            90% {
+                opacity: 0.35;
+            }
+
+            100% {
+                transform: translateY(-10vh) rotate(360deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* ========== CONFETTI SPRINKLES ========== */
+        .sprinkles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .sprinkle {
+            position: absolute;
+            width: 4px;
+            height: 12px;
+            border-radius: 2px;
+            opacity: 0.18;
+            animation: fallSprinkle linear infinite;
+        }
+
+        @keyframes fallSprinkle {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.18;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* ========== MAIN CONTAINER ========== */
+        .container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 30px 20px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        /* ========== PROPOSAL SCREEN ========== */
+        #proposal-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Bear illustration area */
+        .bear-area {
+            position: relative;
+            width: 220px;
+            height: 220px;
+            margin-bottom: 10px;
+        }
+
+        .bear-area svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Floating mini hearts around the bear */
+        .mini-heart {
+            position: absolute;
+            color: #e8899e;
+            font-size: 20px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .mini-heart:nth-child(1) {
+            top: 15%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .mini-heart:nth-child(2) {
+            top: 5%;
+            right: 10%;
+            animation-delay: 0.4s;
+        }
+
+        .mini-heart:nth-child(3) {
+            bottom: 25%;
+            left: 10%;
+            animation-delay: 0.8s;
+        }
+
+        .mini-heart:nth-child(4) {
+            bottom: 15%;
+            right: 5%;
+            animation-delay: 1.2s;
+        }
+
+        .mini-heart:nth-child(5) {
+            top: 35%;
+            right: 0%;
+            animation-delay: 0.6s;
+            font-size: 14px;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+
+            50% {
+                transform: scale(1.3);
+                opacity: 1;
+            }
+        }
+
+        /* Title */
+        .title {
+            font-size: 2rem;
+            color: #8b2e3b;
+            margin: 15px 0 30px;
+            line-height: 1.4;
+            letter-spacing: 1px;
+        }
+
+        /* ========== BUTTONS ========== */
+        .buttons-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ffb6c1, #f8a4b8);
+            color: #8b2e3b;
+            border: none;
+            border-radius: 50px;
+            padding: 16px 38px;
+            font-family: 'Special Elite', 'Courier New', monospace;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                padding 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                font-size 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+                box-shadow 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 130, 155, 0.35);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .btn-yes:hover {
+            box-shadow: 0 6px 25px rgba(255, 130, 155, 0.55);
+            filter: brightness(1.05);
+        }
+
+        .btn-yes:active {
+            transform: scale(0.97);
+        }
+
+        .btn-no {
+            background: #faf0ec;
+            color: #8b6b6b;
+            border: 2px solid #e8d5cf;
+            border-radius: 50px;
+            padding: 14px 34px;
+            font-family: 'Special Elite', 'Courier New', monospace;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-no:hover {
+            background: #f3e3dc;
+            border-color: #d4b8ae;
+        }
+
+        /* ========== ACCEPTANCE SCREEN ========== */
+        #acceptance-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .acceptance-title {
+            font-size: 2rem;
+            color: #8b2e3b;
+            margin-bottom: 20px;
+            line-height: 1.4;
+            letter-spacing: 1px;
+        }
+
+        .acceptance-bear {
+            width: 260px;
+            height: 260px;
+            margin-bottom: 20px;
+        }
+
+        .acceptance-bear svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Heart burst animation on acceptance */
+        .heart-burst {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .burst-heart {
+            position: absolute;
+            font-size: 28px;
+            animation: burstAway 1.2s ease-out forwards;
+        }
+
+        @keyframes burstAway {
+            0% {
+                transform: translate(0, 0) scale(0);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* ========== CELEBRATION CONFETTI ========== */
+        @keyframes celebrateConfetti {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            .title,
+            .acceptance-title {
+                font-size: 1.7rem;
+            }
+
+            .bear-area {
+                width: 190px;
+                height: 190px;
+            }
+
+            .btn-yes {
+                padding: 14px 32px;
+                font-size: 1.15rem;
+            }
+
+            .btn-no {
+                padding: 13px 30px;
+                font-size: 1rem;
+            }
+
+            .acceptance-bear {
+                width: 220px;
+                height: 220px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px 10px;
+            }
+
+            .title,
+            .acceptance-title {
+                font-size: 1.45rem;
+            }
+
+            .bear-area {
+                width: 160px;
+                height: 160px;
+            }
+
+            .btn-yes {
+                padding: 12px 26px;
+                font-size: 1rem;
+                min-height: 44px;
+            }
+
+            .btn-no {
+                padding: 11px 24px;
+                font-size: 0.95rem;
+                min-height: 44px;
+            }
+
+            .acceptance-bear {
+                width: 200px;
+                height: 200px;
+            }
+
+            .buttons-area {
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 360px) {
+
+            .title,
+            .acceptance-title {
+                font-size: 1.25rem;
+            }
+
+            .bear-area {
+                width: 140px;
+                height: 140px;
+            }
+
+            .btn-yes {
+                padding: 10px 22px;
+                font-size: 0.95rem;
+            }
+
+            .btn-no {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Background floating hearts -->
+    <div class="hearts-bg" id="hearts-bg"></div>
+
+    <!-- Background sprinkles -->
+    <div class="sprinkles" id="sprinkles"></div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="container">
+
+        <!-- ===== PROPOSAL SCREEN ===== -->
+        <div id="proposal-screen">
+            <!-- Bear illustration with floating hearts -->
+            <div class="bear-area">
+                <span class="mini-heart">♥</span>
+                <span class="mini-heart">💕</span>
+                <span class="mini-heart">♥</span>
+                <span class="mini-heart">💕</span>
+                <span class="mini-heart">♥</span>
+                <!-- Cute kissing bears SVG -->
+                <svg viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Left bear body -->
+                    <ellipse cx="115" cy="185" rx="60" ry="65" fill="#fff" stroke="#3a3a3a" stroke-width="2.5" />
+                    <!-- Left bear head -->
+                    <circle cx="105" cy="120" r="42" fill="#fff" stroke="#3a3a3a" stroke-width="2.5" />
+                    <!-- Left ear -->
+                    <circle cx="72" cy="88" r="15" fill="#fff" stroke="#3a3a3a" stroke-width="2.5" />
+                    <circle cx="72" cy="88" r="8" fill="#ffd1dc" />
+                    <!-- Right ear -->
+                    <circle cx="135" cy="85" r="15" fill="#fff" stroke="#3a3a3a" stroke-width="2.5" />
+                    <circle cx="135" cy="85" r="8" fill="#ffd1dc" />
+                    <!-- Left bear face -->
+                    <circle cx="90" cy="115" r="3" fill="#3a3a3a" /> <!-- eye -->
+                    <circle cx="118" cy="115" r="3" fill="#3a3a3a" /> <!-- eye -->
+                    <ellipse cx="104" cy="125" rx="6" ry="4" fill="#ffd1dc" /> <!-- nose -->
+                    <!-- blush -->
+                    <ellipse cx="82" cy="128" rx="9" ry="5" fill="#ffb6c1" opacity="0.5" />
+                    <ellipse cx="126" cy="128" rx="9" ry="5" fill="#ffb6c1" opacity="0.5" />
+                    <!-- Left bear smile -->
+                    <path d="M 97 131 Q 104 138 111 131" fill="none" stroke="#3a3a3a" stroke-width="1.5"
+                        stroke-linecap="round" />
+                    <!-- Left arm reaching right -->
+                    <path d="M 160 170 Q 175 155 185 165" fill="none" stroke="#3a3a3a" stroke-width="2.5"
+                        stroke-linecap="round" />
+
+                    <!-- Right bear body -->
+                    <ellipse cx="205" cy="185" rx="60" ry="65" fill="#fff" stroke="#3a3a3a" stroke-width="2.5" />
+                    <!-- Right bear head -->
+                    <circle cx="210" cy="120" r="42" fill="#fff" stroke="#3a3a3a" stroke-width="2.5" />
+                    <!-- Right ear -->
+                    <circle cx="245" cy="88" r="15" fill="#fff" stroke="#3a3a3a" stroke-width="2.5" />
+                    <circle cx="245" cy="88" r="8" fill="#ffd1dc" />
+                    <!-- Left ear -->
+                    <circle cx="180" cy="85" r="15" fill="#fff" stroke="#3a3a3a" stroke-width="2.5" />
+                    <circle cx="180" cy="85" r="8" fill="#ffd1dc" />
+                    <!-- Right bear face -->
+                    <!-- Closed happy eyes -->
+                    <path d="M 195 113 Q 199 108 203 113" fill="none" stroke="#3a3a3a" stroke-width="2"
+                        stroke-linecap="round" />
+                    <path d="M 217 113 Q 221 108 225 113" fill="none" stroke="#3a3a3a" stroke-width="2"
+                        stroke-linecap="round" />
+                    <ellipse cx="210" cy="123" rx="6" ry="4" fill="#ffd1dc" />
+                    <!-- blush -->
+                    <ellipse cx="190" cy="126" rx="9" ry="5" fill="#ffb6c1" opacity="0.5" />
+                    <ellipse cx="230" cy="126" rx="9" ry="5" fill="#ffb6c1" opacity="0.5" />
+                    <!-- smile -->
+                    <path d="M 203 130 Q 210 137 217 130" fill="none" stroke="#3a3a3a" stroke-width="1.5"
+                        stroke-linecap="round" />
+                    <!-- Right arm reaching left -->
+                    <path d="M 155 170 Q 140 155 130 165" fill="none" stroke="#3a3a3a" stroke-width="2.5"
+                        stroke-linecap="round" />
+
+                    <!-- Heart between them -->
+                    <g transform="translate(157, 90) scale(0.5)">
+                        <path d="M 0 -15 C -20 -40, -50 -10, 0 20 C 50 -10, 20 -40, 0 -15 Z" fill="#e85a7a" />
+                    </g>
+                </svg>
+            </div>
+
+            <h1 class="title">Mi princesa hermosa,<br>¿quisieras ser mi<br>San Valentín?</h1>
+
+            <div class="buttons-area">
+                <button class="btn-yes" id="btn-yes">Chi 💕</button>
+                <button class="btn-no" id="btn-no">Ño</button>
+            </div>
+        </div>
+
+        <!-- ===== ACCEPTANCE SCREEN ===== -->
+        <div id="acceptance-screen">
+            <h1 class="acceptance-title">¡Sabía que dirías<br>que chi! 💕</h1>
+            <div class="acceptance-bear">
+                <!-- Hugging bears SVG -->
+                <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Blue creature body -->
+                    <ellipse cx="130" cy="210" rx="65" ry="55" fill="#7ec8e3" stroke="#3a3a3a" stroke-width="2.5" />
+                    <!-- Blue creature head -->
+                    <circle cx="125" cy="155" r="40" fill="#7ec8e3" stroke="#3a3a3a" stroke-width="2.5" />
+                    <!-- Blue creature ears -->
+                    <circle cx="92" cy="125" r="12" fill="#7ec8e3" stroke="#3a3a3a" stroke-width="2.5" />
+                    <circle cx="155" cy="122" r="12" fill="#7ec8e3" stroke="#3a3a3a" stroke-width="2.5" />
+                    <!-- Blue creature face -->
+                    <circle cx="112" cy="150" r="3" fill="#3a3a3a" />
+                    <circle cx="138" cy="150" r="3" fill="#3a3a3a" />
+                    <ellipse cx="125" cy="160" rx="5" ry="3.5" fill="#ffd1dc" />
+                    <path d="M 118 165 Q 125 172 132 165" fill="none" stroke="#3a3a3a" stroke-width="1.5"
+                        stroke-linecap="round" />
+                    <!-- Blue creature blush -->
+                    <ellipse cx="105" cy="162" rx="8" ry="4" fill="#ff9ab5" opacity="0.5" />
+                    <ellipse cx="145" cy="162" rx="8" ry="4" fill="#ff9ab5" opacity="0.5" />
+
+                    <!-- White bear body (on top, hugging) -->
+                    <ellipse cx="190" cy="195" rx="60" ry="60" fill="#fff" stroke="#3a3a3a" stroke-width="2.5" />
+                    <!-- White bear head -->
+                    <circle cx="195" cy="130" r="42" fill="#fff" stroke="#3a3a3a" stroke-width="2.5" />
+                    <!-- White bear ears -->
+                    <circle cx="162" cy="98" r="14" fill="#fff" stroke="#3a3a3a" stroke-width="2.5" />
+                    <circle cx="162" cy="98" r="7" fill="#ffd1dc" />
+                    <circle cx="228" cy="98" r="14" fill="#fff" stroke="#3a3a3a" stroke-width="2.5" />
+                    <circle cx="228" cy="98" r="7" fill="#ffd1dc" />
+                    <!-- White bear happy face -->
+                    <path d="M 180 125 Q 185 120 190 125" fill="none" stroke="#3a3a3a" stroke-width="2"
+                        stroke-linecap="round" />
+                    <path d="M 200 125 Q 205 120 210 125" fill="none" stroke="#3a3a3a" stroke-width="2"
+                        stroke-linecap="round" />
+                    <ellipse cx="195" cy="136" rx="6" ry="4" fill="#ffd1dc" />
+                    <path d="M 188 141 Q 195 148 202 141" fill="none" stroke="#3a3a3a" stroke-width="1.5"
+                        stroke-linecap="round" />
+                    <!-- White bear blush -->
+                    <ellipse cx="175" cy="140" rx="9" ry="5" fill="#ffb6c1" opacity="0.5" />
+                    <ellipse cx="215" cy="140" rx="9" ry="5" fill="#ffb6c1" opacity="0.5" />
+
+                    <!-- Hugging arms -->
+                    <path d="M 145 190 Q 120 175 110 195" fill="none" stroke="#3a3a3a" stroke-width="3"
+                        stroke-linecap="round" />
+                    <path d="M 235 190 Q 250 175 240 210" fill="none" stroke="#3a3a3a" stroke-width="3"
+                        stroke-linecap="round" />
+
+                    <!-- Hearts above -->
+                    <g transform="translate(145, 75) scale(0.35)">
+                        <path d="M 0 -15 C -20 -40, -50 -10, 0 20 C 50 -10, 20 -40, 0 -15 Z" fill="#e85a7a" />
+                    </g>
+                    <g transform="translate(235, 80) scale(0.3)">
+                        <path d="M 0 -15 C -20 -40, -50 -10, 0 20 C 50 -10, 20 -40, 0 -15 Z" fill="#f4a6b8" />
+                    </g>
+                    <g transform="translate(260, 110) scale(0.22)">
+                        <path d="M 0 -15 C -20 -40, -50 -10, 0 20 C 50 -10, 20 -40, 0 -15 Z" fill="#e85a7a" />
+                    </g>
+                </svg>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ========== BACKGROUND EFFECTS ==========
+
+        // Create floating hearts
+        (function createFloatingHearts() {
+            const container = document.getElementById('hearts-bg');
+            const symbols = ['♥', '♡', '💕', '💗'];
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('span');
+                heart.classList.add('heart');
+                heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = (12 + Math.random() * 16) + 'px';
+                heart.style.animationDuration = (8 + Math.random() * 12) + 's';
+                heart.style.animationDelay = (Math.random() * 15) + 's';
+                container.appendChild(heart);
+            }
+        })();
+
+        // Create background sprinkles/confetti
+        (function createSprinkles() {
+            const container = document.getElementById('sprinkles');
+            const colors = ['#f4a6b8', '#ffb6c1', '#e8899e', '#d4766b', '#ffd1dc', '#c9747a'];
+            for (let i = 0; i < 35; i++) {
+                const s = document.createElement('div');
+                s.classList.add('sprinkle');
+                s.style.left = Math.random() * 100 + '%';
+                s.style.top = Math.random() * 100 + '%';
+                s.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                s.style.transform = `rotate(${Math.random() * 360}deg)`;
+                s.style.animationDuration = (10 + Math.random() * 20) + 's';
+                s.style.animationDelay = (Math.random() * 15) + 's';
+                container.appendChild(s);
+            }
+        })();
+
+        // ========== MAIN LOGIC ==========
+
+        const btnYes = document.getElementById('btn-yes');
+        const btnNo = document.getElementById('btn-no');
+        const proposalScreen = document.getElementById('proposal-screen');
+        const acceptanceScreen = document.getElementById('acceptance-screen');
+
+        const noTexts = [
+            "No",
+            "¿Estás segura?",
+            "¿De verdad??",
+            "¿Estás segurísima?",
+            "Princesa fofish... 🥺",
+            "¡Solo di que chi!",
+            "No seas así 😢",
+            "Me voy a poner tite... 💔",
+            "Me rompes el corazón 😭",
+            "Voy a llorar 🥹",
+            "¿Porfis? 🙏",
+            "Piénsalo otra bieeen",
+            "¡Última oportunidad!",
+            "Bueno ya... ¡es broma, di que chi!",
+            "¡¡¡CHIÍÍÍÍ!!!"
+        ];
+
+        let noClickCount = 0;
+        let currentScale = 1;
+
+        // "No" button behavior
+        btnNo.addEventListener('click', function () {
+            noClickCount++;
+
+            // Cycle through no-texts
+            const textIndex = Math.min(noClickCount, noTexts.length - 1);
+            btnNo.textContent = noTexts[textIndex];
+
+            // Grow the Yes button
+            currentScale *= 1.35;
+            btnYes.style.transform = `scale(${currentScale})`;
+            btnYes.style.zIndex = '10';
+
+            // Also shrink the No button slightly
+            const noScale = Math.max(0.5, 1 - noClickCount * 0.05);
+            btnNo.style.transform = `scale(${noScale})`;
+
+            // Add a wiggle to the Yes button
+            btnYes.style.animation = 'none';
+            void btnYes.offsetWidth; // trigger reflow
+            btnYes.style.animation = 'wiggle 0.4s ease';
+        });
+
+        // Add wiggle keyframes dynamically
+        const wiggleStyle = document.createElement('style');
+        wiggleStyle.textContent = `
+      @keyframes wiggle {
+        0%, 100% { rotate: 0deg; }
+        25% { rotate: -3deg; }
+        75% { rotate: 3deg; }
+      }
+    `;
+        document.head.appendChild(wiggleStyle);
+
+        // "Yes" button behavior
+        btnYes.addEventListener('click', function () {
+            // Heart burst explosion
+            createHeartBurst();
+
+            // Switch screens
+            proposalScreen.style.animation = 'fadeOut 0.5s ease forwards';
+
+            setTimeout(() => {
+                proposalScreen.style.display = 'none';
+                acceptanceScreen.style.display = 'flex';
+                // Celebration confetti
+                createCelebrationConfetti();
+            }, 500);
+        });
+
+        // Add fadeOut keyframes
+        const fadeOutStyle = document.createElement('style');
+        fadeOutStyle.textContent = `
+      @keyframes fadeOut {
+        to { opacity: 0; transform: scale(0.9); }
+      }
+    `;
+        document.head.appendChild(fadeOutStyle);
+
+        // Heart burst effect
+        function createHeartBurst() {
+            const burst = document.createElement('div');
+            burst.classList.add('heart-burst');
+            document.body.appendChild(burst);
+
+            const hearts = ['❤️', '💕', '💗', '💖', '💘', '💝', '♥️', '🩷'];
+            for (let i = 0; i < 30; i++) {
+                const h = document.createElement('span');
+                h.classList.add('burst-heart');
+                h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                h.style.left = '50%';
+                h.style.top = '50%';
+                const angle = (Math.PI * 2 / 30) * i;
+                const dist = 150 + Math.random() * 300;
+                h.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+                h.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+                h.style.fontSize = (18 + Math.random() * 20) + 'px';
+                h.style.animationDelay = (Math.random() * 0.3) + 's';
+                burst.appendChild(h);
+            }
+
+            setTimeout(() => burst.remove(), 2000);
+        }
+
+        // Celebration confetti on acceptance
+        function createCelebrationConfetti() {
+            const colors = ['#ff6b9d', '#c44569', '#f8a5c2', '#f78fb3', '#e85a7a', '#ffd1dc', '#ffb6c1', '#ff4757'];
+            for (let i = 0; i < 60; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.cssText = `
+          position: fixed;
+          width: ${4 + Math.random() * 8}px;
+          height: ${4 + Math.random() * 8}px;
+          background: ${colors[Math.floor(Math.random() * colors.length)]};
+          left: ${Math.random() * 100}%;
+          top: -10px;
+          border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+          pointer-events: none;
+          z-index: 200;
+          animation: celebrateConfetti ${2 + Math.random() * 3}s linear ${Math.random() * 2}s forwards;
+        `;
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 5000);
+            }
+        }
+    </script>
+</body>
+
+</html>
